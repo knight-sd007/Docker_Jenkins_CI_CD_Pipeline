@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  webapi:
+    build:
+      target: build
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ../src:/src/src
+      - ~/.nuget/packages:/root/.nuget/packages:ro
+    ports:
+      - "5000:5000"

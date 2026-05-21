@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aspnetcore-api-config
+  namespace: production
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  ASPNETCORE_URLS: "http://+:5000"
+  LOG_LEVEL: "Information"
+  ALLOWED_ORIGINS: "https://myapp.example.com"

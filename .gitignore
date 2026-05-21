@@ -1,0 +1,37 @@
+# ── Secrets & Environment ──
+.env
+*.pem
+*.key
+*.crt
+secrets/
+**/appsettings.*.local.json
+
+# ── .NET ──
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+*.DotSettings.user
+.vscode/
+.idea/
+publish/
+TestResults/
+*.trx
+coverage/
+NuGet.Config
+
+# ── Docker ──
+*.tar
+
+# ── Kubernetes ──
+kubeconfig*
+k8s/*-local.yaml
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Terraform (if used) ──
+*.tfstate*
+.terraform/

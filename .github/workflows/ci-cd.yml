@@ -9,7 +9,7 @@ on:
 
 env:
   IMAGE_NAME: aspnetcore-api
-  DOTNET_VERSION: "8.0.x"
+  DOTNET_VERSION: "10.0.x"
 
 jobs:
 
@@ -26,13 +26,13 @@ jobs:
         dotnet-version: ${{ env.DOTNET_VERSION }}
 
     - name: Restore
-      run: dotnet restore src/DockerAspNetCore/DockerAspNetCore.csproj
+      run: dotnet restore DockerAspNetCore.slnx
 
     - name: Build
-      run: dotnet build src/DockerAspNetCore/DockerAspNetCore.csproj -c Release --no-restore
+      run: dotnet build DockerAspNetCore.slnx -c Release --no-restore
 
     - name: Test
-      run: dotnet test src/DockerAspNetCore/DockerAspNetCore.csproj -c Release --no-build --logger trx
+      run: dotnet test tests/DockerAspNetCore.Tests/DockerAspNetCore.Tests.csproj -c Release --no-build --logger trx
 
     - name: Publish test results
       if: always()

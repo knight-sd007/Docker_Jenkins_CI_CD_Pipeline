@@ -1,8 +1,8 @@
 # 🚀 ASP.NET Core CI/CD Pipeline — DevOps Portfolio
 
-A production-grade CI/CD pipeline for an ASP.NET Core 8.0 Web API, demonstrating Docker containerization, Jenkins automation, Kubernetes orchestration, and GitHub Actions workflows.
+A production-grade CI/CD pipeline for an ASP.NET Core 10.0 Web API, demonstrating Docker containerization, Jenkins automation, Kubernetes orchestration, and GitHub Actions workflows.
 
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat&logo=dotnet)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Docker](https://img.shields.io/badge/Docker-24.0-2496ED?style=flat&logo=docker)](https://www.docker.com/)
 [![Jenkins](https://img.shields.io/badge/Jenkins-2.4-D24939?style=flat&logo=jenkins)](https://www.jenkins.io/)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.29-326CE5?style=flat&logo=kubernetes)](https://kubernetes.io/)
@@ -81,7 +81,7 @@ A production-grade CI/CD pipeline for an ASP.NET Core 8.0 Web API, demonstrating
 ```
 .
 ├── src/
-│   └── DockerAspNetCore/                # ASP.NET Core 8.0 Web API
+│   └── DockerAspNetCore/                # ASP.NET Core 10.0 Web API
 │       ├── Controllers/
 │       │   ├── HealthController.cs      # Health check endpoints
 │       │   └── WeatherForecastController.cs
@@ -395,7 +395,7 @@ Set these in **Settings → Secrets and variables → Actions**:
 │  Test    │    │ Build+Push │    │ to K8s   │
 └──────────┘    └────────────┘    └──────────┘
   ubuntu-latest  needs: build     needs: docker
-  dotnet 8.0     docker buildx     kubectl apply
+  dotnet 10.0    docker buildx     kubectl apply
   trx reporter   gha cache         health check
 
 ┌──────────┐
@@ -563,7 +563,7 @@ Yes. The pipeline logic is the same — you'd adapt the `Jenkinsfile` stages int
 
 | Category | Technology | Version |
 |----------|-----------|---------|
-| Runtime | ASP.NET Core | 8.0 |
+| Runtime | ASP.NET Core | 10.0 |
 | Language | C# | 12 |
 | Container | Docker | 24+ |
 | Orchestration | Docker Compose | v3.9 |

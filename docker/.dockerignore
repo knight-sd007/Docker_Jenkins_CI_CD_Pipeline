@@ -1,19 +1,37 @@
-**/bin
-**/obj
-**/node_modules
-**/.vs
-**/.vscode
-*.user
-*.suo
+# Git and metadata
+.git/
+.gitignore
+.github/
+README.md
+LICENSE
+
+# Environments & secrets
 .env
-*.swp
-*.sln.ide/
+.env.*
+!.env.example
+
+# Build & compiled output
+**/bin/
+**/obj/
+publish/
+local/
+
+# IDE & OS files
+.vs/
 .vscode/
 .idea/
-*.log
-NuGet.Config
-local/
-publish/
+*.user
+*.suo
+*.swp
+*.ds_store
+.DS_Store
+
+# Test & coverage artifacts
 TestResults/
 *.trx
 coverage/
+tests/
+
+# Logs & temporary files
+*.log
+logs/

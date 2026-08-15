@@ -1,0 +1,37 @@
+# Git and metadata
+.git/
+.gitignore
+.github/
+README.md
+LICENSE
+
+# Environments & secrets
+.env
+.env.*
+!.env.example
+
+# Build & compiled output
+**/bin/
+**/obj/
+publish/
+local/
+
+# IDE & OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*.ds_store
+.DS_Store
+
+# Test & coverage artifacts
+TestResults/
+*.trx
+coverage/
+tests/
+
+# Logs & temporary files
+*.log
+logs/

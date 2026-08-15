@@ -11,7 +11,8 @@ pipeline {
         // --- Build metadata ---
         IMAGE_NAME       = "${env.DOCKER_REGISTRY}/aspnetcore-api"
         IMAGE_TAG        = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(7)}"
-        SOLUTION         = "src/DockerAspNetCore/DockerAspNetCore.csproj"
+        SOLUTION         = "DockerAspNetCore.slnx"
+        TEST_PROJECT     = "tests/DockerAspNetCore.Tests/DockerAspNetCore.Tests.csproj"
     }
 
     stages {
@@ -35,7 +36,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                sh "dotnet test ${SOLUTION} -c Release --no-build --logger trx"
+                sh "dotnet test ${TEST_PROJECT} -c Release --no-build --logger trx"
             }
             post {
                 always {

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DockerAspNetCore/DockerAspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DockerAspNetCore.Tests/DockerAspNetCore.Tests.csproj" />
+  </Folder>
+</Solution>

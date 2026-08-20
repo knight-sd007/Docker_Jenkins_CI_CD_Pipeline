@@ -101,9 +101,16 @@ jobs:
 
     - name: Deploy
       run: |
+        IMAGE_TAG="${{ github.sha }}"
+        IMAGE_FULL="${{ secrets.DOCKER_REGISTRY }}/${{ env.IMAGE_NAME }}:${IMAGE_TAG}"
         kubectl apply -f k8s/configmap.yaml
-        kubectl apply -f k8s/secret.yaml
-        kubectl apply -f k8s/deployment.yaml
+        kubectl create secret generic aspnetcore-api-secret \
+          --namespace=production \
+          --from-literal=DB_CONNECTION_STRING="${{ secrets.DB_CONNECTION_STRING }}" \
+          --from-literal=API_KEY="${{ secrets.API_KEY }}" \
+          --from-literal=JWT_SECRET="${{ secrets.JWT_SECRET }}" \
+          --dry-run=client -o yaml | kubectl apply -f -
+        sed "s|\${DOCKER_REGISTRY}/aspnetcore-api:latest|$IMAGE_FULL|g" k8s/deployment.yaml | kubectl apply -f -
         kubectl apply -f k8s/service.yaml
         kubectl apply -f k8s/hpa.yaml
         kubectl rollout status deployment/aspnetcore-api -n production --timeout=180s
